@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semester Progress Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+/* ================================================================
+   SEMTRACK — Premium Semester Progress Tracker
+   style.css
+================================================================ */
+
+/* ---- CSS Variables ---- */
+:root {
+  --bg:          #080b10;
+  --bg2:         #0d1117;
+  --surface:     #111720;
+  --surface2:    #161d2a;
+  --border:      #1e2d42;
+  --border2:     #243249;
+  --accent:      #f07d20;
+  --accent2:     #f5a054;
+  --gold:        #d4a832;
+  --gold2:       #e8c45a;
+  --text:        #e8f0ff;
+  --text2:       #8fa3bf;
+  --text3:       #4a6080;
+  --green:       #34d399;
+  --blue:        #60a5fa;
+  --purple:      #a78bfa;
+  --red:         #f87171;
+  --sidebar-w:   240px;
+  --topbar-h:    60px;
+  --radius:      12px;
+  --radius-lg:   18px;
+  --shadow:      0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg:   0 12px 48px rgba(0,0,0,0.6);
+  --font-body:   'Space Grotesk', sans-serif;
+  --font-display:'Syne', sans-serif;
+  --font-mono:   'JetBrains Mono', monospace;
+}
+
+/* Light mode */
+body.light {
+  --bg:       #f0f4fa;
+  --bg2:      #e6ecf5;
+  --surface:  #ffffff;
+  --surface2: #f5f8ff;
+  --border:   #d0daea;
+  --border2:  #b8cce0;
+  --text:     #0d1830;
+  --text2:    #4a6080;
+  --text3:    #8fa3bf;
+  --shadow:   0 4px 24px rgba(0,40,100,0.08);
+  --shadow-lg:0 12px 48px rgba(0,40,100,0.12);
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--font-body); }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+
+/* ================================================================
+   SIDEBAR
+================================================================ */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1rem;
+  z-index: 200;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 0.8rem 1.8rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.logo-icon {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 16px rgba(240,125,32,0.35);
+}
+
+.sidebar-nav { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text2);
+  transition: all 0.2s;
+  position: relative;
+}
+.nav-item i { width: 18px; text-align: center; font-size: 0.9rem; }
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active {
+  background: rgba(240,125,32,0.12);
+  color: var(--accent2);
+  font-weight: 600;
+}
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 20%; bottom: 20%;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 3px 3px 0;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.user-chip {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.82rem; font-weight: 600; color: var(--text2);
+}
+.user-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700; color: #fff;
+}
+
+.theme-toggle, .theme-toggle-mobile {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.theme-toggle:hover, .theme-toggle-mobile:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+
+/* ================================================================
+   TOPBAR (mobile)
+================================================================ */
+.topbar {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.2rem;
+  z-index: 300;
+  transition: background 0.3s;
+}
+.topbar-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--accent2);
+}
+.hamburger {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.2rem;
+  padding: 6px;
+}
+
+
+/* ================================================================
+   MAIN CONTENT
+================================================================ */
+.main-content {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+  padding: 0 2.4rem 4rem;
+}
+
+
+/* ================================================================
+   PAGE SECTIONS
+================================================================ */
+.page-section {
+  padding: 3rem 0 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.section-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.section-sub {
+  font-size: 0.85rem;
+  color: var(--text2);
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+}
+
+.accent-text { color: var(--accent); }
+
+.header-actions { display: flex; align-items: center; gap: 0.8rem; }
+
+
+/* ================================================================
+   BUTTONS
+================================================================ */
+.btn-primary-sm {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 8px 18px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  box-shadow: 0 4px 14px rgba(240,125,32,0.3);
+}
+.btn-primary-sm:hover {
+  background: var(--accent2);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(240,125,32,0.45);
+}
+
+.btn-ghost {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { background: var(--border); color: var(--text); }
+
+
+/* ================================================================
+   OVERVIEW — Ring + Stats
+================================================================ */
+.overview-hero {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  margin-bottom: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.progress-ring-wrap {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+}
+
+.ring-svg { width: 200px; height: 200px; transform: rotate(-90deg); }
+.ring-track {
+  fill: none;
+  stroke: var(--surface2);
+  stroke-width: 14;
+}
+.ring-fill {
+  fill: none;
+  stroke: url(#ringGrad);
+  stroke-width: 14;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1);
+  filter: drop-shadow(0 0 8px rgba(240,125,32,0.5));
+}
+
+/* Gradient for ring (inline SVG defs not needed — using CSS fallback) */
+.ring-fill { stroke: var(--accent); }
+
+.ring-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.ring-pct {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+.ring-label { font-size: 0.72rem; color: var(--text2); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+
+.quick-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  flex: 1;
+}
+
+.stat-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.25s, transform 0.25s;
+  animation-delay: var(--delay, 0s);
+}
+.stat-tile:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+.stat-icon {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.95rem;
+}
+.stat-icon.orange { background: rgba(240,125,32,0.15); color: var(--accent); }
+.stat-icon.green  { background: rgba(52,211,153,0.15); color: var(--green); }
+.stat-icon.blue   { background: rgba(96,165,250,0.15); color: var(--blue); }
+.stat-icon.gold   { background: rgba(212,168,50,0.15); color: var(--gold2); }
+.stat-icon.purple { background: rgba(167,139,250,0.15); color: var(--purple); }
+.stat-icon.red    { background: rgba(248,113,113,0.15); color: var(--red); }
+
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+.stat-lbl { font-size: 0.72rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.alert-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.4rem;
+  background: rgba(248,113,113,0.08);
+  border: 1px solid rgba(248,113,113,0.25);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: var(--text2);
+}
+.alert-strip i { color: var(--red); flex-shrink: 0; }
+.alert-strip strong { color: var(--text); }
+.alert-link {
+  margin-left: auto;
+  color: var(--accent2);
+  font-weight: 600;
+  font-size: 0.82rem;
+  display: flex; align-items: center; gap: 0.3rem;
+  white-space: nowrap;
+  transition: gap 0.2s;
+}
+.alert-link:hover { gap: 0.6rem; }
+
+
+/* ================================================================
+   SUBJECTS GRID
+================================================================ */
+.filter-bar { display: flex; gap: 0.5rem; }
+.filter-btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.4rem;
+}
+
+.subject-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform 0.28s, border-color 0.28s, box-shadow 0.28s;
+  position: relative;
+}
+.subject-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--card-color, var(--accent));
+  box-shadow: 0 16px 40px rgba(0,0,0,0.3), 0 0 0 1px var(--card-color, var(--accent)) inset;
+}
+
+.card-top-bar {
+  height: 4px;
+  background: var(--card-color, var(--accent));
+}
+
+.subject-card-body { padding: 1.4rem 1.5rem 1.6rem; }
+
+.subject-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.subject-icon-wrap {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+}
+
+.subject-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 0.6rem;
+}
+.subject-code { font-size: 0.72rem; color: var(--text3); font-family: var(--font-mono); }
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.status-badge.on-track  { background: rgba(52,211,153,0.15); color: var(--green); }
+.status-badge.at-risk   { background: rgba(248,113,113,0.15); color: var(--red); }
+.status-badge.good      { background: rgba(96,165,250,0.15); color: var(--blue); }
+
+/* Progress bar */
+.progress-label {
+  display: flex; justify-content: space-between;
+  font-size: 0.75rem; color: var(--text2);
+  margin-bottom: 0.4rem;
+}
+.progress-label strong { color: var(--text); }
+
+.progress-track {
+  height: 7px;
+  background: var(--surface2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+.progress-bar {
+  height: 100%;
+  border-radius: 10px;
+  background: var(--card-color, var(--accent));
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  position: relative;
+}
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0; width: 14px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
+
+.subject-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.meta-item {
+  background: var(--bg2);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+}
+.meta-item-label { font-size: 0.66rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; }
+.meta-item-val { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-top: 1px; }
+
+.upcoming-exam-tag {
+  margin-top: 1rem;
+  padding: 0.5rem 0.8rem;
+  background: rgba(240,125,32,0.08);
+  border: 1px solid rgba(240,125,32,0.2);
+  border-radius: 7px;
+  font-size: 0.76rem;
+  color: var(--accent2);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+
+
+/* ================================================================
+   ANALYTICS
+================================================================ */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+.analytics-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: border-color 0.25s;
+  animation-delay: var(--delay, 0s);
+}
+.analytics-card:hover { border-color: var(--border2); }
+.analytics-card.wide { grid-column: span 2; }
+
+.card-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+.card-hd-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.card-hd-title i { color: var(--accent); }
+.card-hd-sub { font-size: 0.75rem; color: var(--text3); font-family: var(--font-mono); }
+
+/* Bar Chart */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  height: 140px;
+  padding-top: 0.5rem;
+}
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  height: 100%;
+  justify-content: flex-end;
+}
+.bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+  border-radius: 5px 5px 0 0;
+  transition: height 1s cubic-bezier(0.4,0,0.2,1);
+  min-height: 4px;
+  position: relative;
+}
+.bar-fill.today { background: linear-gradient(180deg, var(--gold), var(--gold2)); box-shadow: 0 0 12px rgba(212,168,50,0.4); }
+.bar-fill:hover::after {
+  content: attr(data-val) 'h';
+  position: absolute;
+  top: -24px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+}
+.bar-label { font-size: 0.65rem; color: var(--text3); }
+
+/* Donut */
+.donut-wrap {
+  position: relative;
+  width: 140px; height: 140px;
+  margin: 0 auto 1.2rem;
+}
+.donut-svg { width: 140px; height: 140px; transform: rotate(-90deg); }
+.donut-track { fill: none; stroke: var(--surface2); stroke-width: 12; }
+.donut-fill { fill: none; stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1); }
+.green-stroke { stroke: var(--green); filter: drop-shadow(0 0 6px rgba(52,211,153,0.4)); }
+.donut-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.donut-pct { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--text); display: block; }
+.donut-lbl { font-size: 0.65rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.donut-legend { display: flex; justify-content: center; gap: 1.2rem; font-size: 0.78rem; color: var(--text2); }
+.legend-item { display: flex; align-items: center; gap: 0.4rem; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dot.green { background: var(--green); }
+.dot.red   { background: var(--red); }
+
+/* Trend chart (SVG line) */
+.trend-chart { height: 140px; position: relative; }
+.trend-chart svg { width: 100%; height: 100%; }
+
+/* Multi-progress (subject completion bars) */
+.multi-progress { display: flex; flex-direction: column; gap: 0.9rem; }
+.mp-row { display: flex; align-items: center; gap: 0.9rem; }
+.mp-label { font-size: 0.78rem; color: var(--text2); width: 130px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-track { flex: 1; height: 8px; background: var(--surface2); border-radius: 10px; overflow: hidden; }
+.mp-bar { height: 100%; border-radius: 10px; width: 0%; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
+.mp-pct { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text2); width: 36px; text-align: right; flex-shrink: 0; }
+
+
+/* ================================================================
+   TASKS
+================================================================ */
+.add-task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1.8rem;
+  padding: 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  animation: fadeSlide 0.3s ease;
+}
+.task-input {
+  padding: 9px 14px;
+  background: var(--bg2);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s;
+  flex: 1;
+  min-width: 130px;
+}
+.task-input:focus { border-color: var(--accent); }
+.task-input option { background: var(--surface); }
+
+.tasks-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin-bottom: 2.5rem;
+}
+.task-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+}
+.task-col-hd {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.task-list { display: flex; flex-direction: column; gap: 0.7rem; min-height: 60px; }
+
+.task-item {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.9rem 1rem;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.task-item:hover { border-color: var(--border2); transform: translateX(2px); }
+.task-item.done { opacity: 0.5; }
+
+.task-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem; }
+.task-title { font-size: 0.88rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+.task-done .task-title { text-decoration: line-through; color: var(--text3); }
+.priority-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.priority-dot.high   { background: var(--red); box-shadow: 0 0 6px var(--red); }
+.priority-dot.medium { background: var(--gold); }
+.priority-dot.low    { background: var(--green); }
+
+.task-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.task-tag { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 12px; background: rgba(240,125,32,0.12); color: var(--accent2); }
+.task-date { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text3); }
+.task-check {
+  background: none; border: 1.5px solid var(--border2);
+  border-radius: 5px; width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--green); font-size: 0.7rem;
+  transition: all 0.2s; flex-shrink: 0;
+}
+.task-check.checked { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* Exams */
+.exams-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; }
+.exam-list { display: flex; flex-direction: column; gap: 0.8rem; }
+.exam-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.exam-sub { font-size: 0.88rem; font-weight: 600; color: var(--text); flex: 1; }
+.exam-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text2); }
+.exam-countdown {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(248,113,113,0.12);
+  color: var(--red);
+  font-family: var(--font-mono);
+}
+.exam-countdown.safe { background: rgba(52,211,153,0.12); color: var(--green); }
+
+
+/* ================================================================
+   GOALS
+================================================================ */
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.goal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.8rem;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.goal-card:hover { transform: translateY(-4px); border-color: var(--border2); }
+
+.goal-ring-wrap { position: relative; width: 100px; height: 100px; }
+.goal-svg { width: 100px; height: 100px; transform: rotate(-90deg); }
+.goal-track { fill: none; stroke: var(--surface2); stroke-width: 10; }
+.goal-fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1); }
+
+.goal-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center;
+}
+.goal-pct { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--text); }
+.goal-icon { font-size: 1.2rem; }
+
+.goal-name { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+.goal-sub { font-size: 0.75rem; color: var(--text2); }
+
+/* Streak banner */
+.streak-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 1.8rem;
+  background: linear-gradient(135deg, rgba(240,125,32,0.12), rgba(212,168,50,0.08));
+  border: 1px solid rgba(240,125,32,0.25);
+  border-radius: var(--radius-lg);
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.streak-left { display: flex; align-items: center; gap: 1rem; }
+.streak-icon { font-size: 2rem; color: var(--accent); }
+.streak-val { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--text); }
+.streak-sub { font-size: 0.8rem; color: var(--text2); margin-top: 2px; }
+.streak-dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.streak-dot {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 700;
+  border: 1px solid var(--border);
+  color: var(--text3);
+}
+.streak-dot.done { background: rgba(240,125,32,0.2); border-color: var(--accent); color: var(--accent2); }
+
+
+/* ================================================================
+   TIMETABLE
+================================================================ */
+.timetable-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.timetable {
+  display: grid;
+  grid-template-columns: 70px repeat(5, 1fr);
+  font-size: 0.8rem;
+}
+
+.tt-header {
+  background: var(--surface2);
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text2);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border);
+}
+
+.tt-time {
+  padding: 0.6rem 0.5rem;
+  text-align: center;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.tt-cell {
+  border-left: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.4rem 0.5rem;
+  min-height: 55px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.tt-event {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border-radius: 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  border-left: 3px solid currentColor;
+}
+
+.tt-event.lecture { background: rgba(240,125,32,0.12); color: var(--accent2); }
+.tt-event.lab     { background: rgba(96,165,250,0.12); color: var(--blue); }
+.tt-event.study   { background: rgba(52,211,153,0.12); color: var(--green); }
+.tt-event.revision{ background: rgba(167,139,250,0.12); color: var(--purple); }
+
+
+/* ================================================================
+   NOTES
+================================================================ */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.note-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  transition: transform 0.2s, border-color 0.2s;
+  position: relative;
+  cursor: pointer;
+}
+.note-card:hover { transform: translateY(-3px); border-color: var(--border2); }
+.note-card-tag { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.5rem; }
+.note-card-title { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+.note-card-preview { font-size: 0.78rem; color: var(--text2); line-height: 1.5; }
+.note-card-date { position: absolute; bottom: 0.8rem; right: 1rem; font-family: var(--font-mono); font-size: 0.65rem; color: var(--text3); }
+
+/* Quick links */
+.quick-links-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+.quick-links-list { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.ql-item {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.6rem 1.1rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--text2);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.ql-item i { color: var(--accent); font-size: 0.85rem; }
+.ql-item:hover { border-color: var(--accent); color: var(--text); background: rgba(240,125,32,0.06); }
+
+
+/* ================================================================
+   FOOTER
+================================================================ */
+.site-footer {
+  margin-left: var(--sidebar-w);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 2rem 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+}
+.footer-links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.footer-links a { color: var(--text2); transition: color 0.2s; }
+.footer-links a:hover { color: var(--accent2); }
+.footer-quote { color: var(--text3); font-style: italic; font-size: 0.78rem; text-align: center; }
+.footer-copy { color: var(--text3); }
+
+
+/* ================================================================
+   ANIMATIONS
+================================================================ */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal:nth-child(2) { transition-delay: 0.05s; }
+.reveal:nth-child(3) { transition-delay: 0.1s; }
+.reveal:nth-child(4) { transition-delay: 0.15s; }
+
+/* Glow on hover for cards */
+.subject-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  opacity: 0;
+  box-shadow: 0 0 30px var(--card-color, transparent);
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.subject-card:hover::before { opacity: 0.25; }
+
+
+/* ================================================================
+   RESPONSIVE
+================================================================ */
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: none; }
+  .topbar { display: flex; }
+  .main-content { margin-left: 0; padding: 0 1.2rem 3rem; padding-top: calc(var(--topbar-h) + 1rem); }
+  .site-footer { margin-left: 0; }
+  .analytics-grid { grid-template-columns: 1fr; }
+  .analytics-card.wide { grid-column: span 1; }
+  .tasks-columns { grid-template-columns: 1fr; }
+  .quick-stats { grid-template-columns: repeat(2, 1fr); }
+  .overview-hero { gap: 1.5rem; }
+}
+
+@media (max-width: 600px) {
+  .quick-stats { grid-template-columns: repeat(2, 1fr); }
+  .progress-ring-wrap { width: 160px; height: 160px; }
+  .ring-svg { width: 160px; height: 160px; }
+  .section-title { font-size: 1.6rem; }
+  .subjects-grid { grid-template-columns: 1fr; }
+  .goals-grid { grid-template-columns: repeat(2, 1fr); }
+  .timetable { grid-template-columns: 50px repeat(5, 1fr); font-size: 0.65rem; }
+  .section-header { flex-direction: column; align-items: flex-start; }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ====== SIDEBAR NAV ====== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fa-solid fa-chart-line"></i></div>
+      <span>Semtrack</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#overview" class="nav-item active" data-section="overview">
+        <i class="fa-solid fa-gauge-high"></i><span>Overview</span>
+      </a>
+      <a href="#subjects" class="nav-item" data-section="subjects">
+        <i class="fa-solid fa-book-open"></i><span>Subjects</span>
+      </a>
+      <a href="#analytics" class="nav-item" data-section="analytics">
+        <i class="fa-solid fa-chart-column"></i><span>Analytics</span>
+      </a>
+      <a href="#tasks" class="nav-item" data-section="tasks">
+        <i class="fa-solid fa-list-check"></i><span>Tasks</span>
+      </a>
+      <a href="#goals" class="nav-item" data-section="goals">
+        <i class="fa-solid fa-bullseye"></i><span>Goals</span>
+      </a>
+      <a href="#schedule" class="nav-item" data-section="schedule">
+        <i class="fa-solid fa-calendar-week"></i><span>Schedule</span>
+      </a>
+      <a href="#notes" class="nav-item" data-section="notes">
+        <i class="fa-solid fa-sticky-note"></i><span>Notes</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <div class="user-chip">
+        <div class="user-avatar">A</div>
+        <span>Arjun S.</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ====== MOBILE TOPBAR ====== -->
+  <header class="topbar" id="topbar">
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+    <div class="topbar-logo"><i class="fa-solid fa-chart-line"></i> Semtrack</div>
+    <button class="theme-toggle-mobile" id="themeToggleMobile"><i class="fa-solid fa-moon"></i></button>
+  </header>
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <main class="main-content">
+
+    <!-- ===================== SECTION 1: OVERVIEW ===================== -->
+    <section id="overview" class="page-section">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-eyebrow"><i class="fa-solid fa-gauge-high"></i> Dashboard</div>
+          <h1 class="section-title">Semester <span class="accent-text">Overview</span></h1>
+          <p class="section-sub">Semester 5 · Aug 2025 – Dec 2025 · Week 14 of 18</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-ghost"><i class="fa-solid fa-bell"></i></button>
+          <button class="btn-primary-sm"><i class="fa-solid fa-plus"></i> New Task</button>
+        </div>
+      </div>
+
+      <!-- Semester progress ring + stats -->
+      <div class="overview-hero reveal">
+        <div class="progress-ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 200 200">
+            <circle class="ring-track" cx="100" cy="100" r="80"/>
+            <circle class="ring-fill" cx="100" cy="100" r="80" id="semesterRing" stroke-dasharray="502" stroke-dashoffset="502"/>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-pct" id="ringPct">0%</div>
+            <div class="ring-label">Complete</div>
+          </div>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-tile reveal" style="--delay:.05s">
+            <div class="stat-icon orange"><i class="fa-solid fa-book"></i></div>
+            <div class="stat-val">6</div>
+            <div class="stat-lbl">Subjects</div>
+          </div>
+          <div class="stat-tile reveal" style="--delay:.1s">
+            <div class="stat-icon green"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="stat-val" id="attendanceStat">86%</div>
+            <div class="stat-lbl">Attendance</div>
+          </div>
+          <div class="stat-tile reveal" style="--delay:.15s">
+            <div class="stat-icon blue"><i class="fa-solid fa-check-circle"></i></div>
+            <div class="stat-val" id="assignStat">34/41</div>
+            <div class="stat-lbl">Assignments</div>
+          </div>
+          <div class="stat-tile reveal" style="--delay:.2s">
+            <div class="stat-icon gold"><i class="fa-solid fa-star"></i></div>
+            <div class="stat-val">8.2</div>
+            <div class="stat-lbl">GPA Goal</div>
+          </div>
+          <div class="stat-tile reveal" style="--delay:.25s">
+            <div class="stat-icon purple"><i class="fa-solid fa-clock"></i></div>
+            <div class="stat-val">142h</div>
+            <div class="stat-lbl">Study Hours</div>
+          </div>
+          <div class="stat-tile reveal" style="--delay:.3s">
+            <div class="stat-icon red"><i class="fa-solid fa-fire"></i></div>
+            <div class="stat-val">12</div>
+            <div class="stat-lbl">Day Streak</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alert strip -->
+      <div class="alert-strip reveal">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span><strong>3 deadlines</strong> in the next 7 days — stay on track!</span>
+        <a href="#tasks" class="alert-link">View Tasks <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+
+    <!-- ===================== SECTION 2: SUBJECTS ===================== -->
+    <section id="subjects" class="page-section">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-eyebrow"><i class="fa-solid fa-book-open"></i> Academics</div>
+          <h2 class="section-title">Subject <span class="accent-text">Tracker</span></h2>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="on-track">On Track</button>
+          <button class="filter-btn" data-filter="at-risk">At Risk</button>
+        </div>
+      </div>
+
+      <div class="subjects-grid" id="subjectsGrid">
+        <!-- Subject cards injected by JS -->
+      </div>
+    </section>
+
+
+    <!-- ===================== SECTION 3: ANALYTICS ===================== -->
+    <section id="analytics" class="page-section">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-eyebrow"><i class="fa-solid fa-chart-column"></i> Insights</div>
+          <h2 class="section-title">Study <span class="accent-text">Analytics</span></h2>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+
+        <!-- Weekly study hours bar chart -->
+        <div class="analytics-card reveal">
+          <div class="card-hd">
+            <span class="card-hd-title"><i class="fa-solid fa-chart-bar"></i> Weekly Study Hours</span>
+            <span class="card-hd-sub">This Week</span>
+          </div>
+          <div class="bar-chart" id="barChart">
+            <!-- Bars injected by JS -->
+          </div>
+        </div>
+
+        <!-- Attendance donut -->
+        <div class="analytics-card reveal" style="--delay:.1s">
+          <div class="card-hd">
+            <span class="card-hd-title"><i class="fa-solid fa-circle-half-stroke"></i> Attendance Split</span>
+          </div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 120" class="donut-svg">
+              <circle class="donut-track" cx="60" cy="60" r="50"/>
+              <circle class="donut-fill green-stroke" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314" id="attendDonut"/>
+            </svg>
+            <div class="donut-center">
+              <span class="donut-pct" id="attendPct">0%</span>
+              <span class="donut-lbl">Present</span>
+            </div>
+          </div>
+          <div class="donut-legend">
+            <div class="legend-item"><span class="dot green"></span> Present</div>
+            <div class="legend-item"><span class="dot red"></span> Absent</div>
+          </div>
+        </div>
+
+        <!-- Assignment completion trend -->
+        <div class="analytics-card wide reveal" style="--delay:.15s">
+          <div class="card-hd">
+            <span class="card-hd-title"><i class="fa-solid fa-chart-line"></i> Assignment Completion Trend</span>
+            <span class="card-hd-sub">Past 6 Weeks</span>
+          </div>
+          <div class="trend-chart" id="trendChart">
+            <!-- SVG injected by JS -->
+          </div>
+        </div>
+
+        <!-- Semester completion progress -->
+        <div class="analytics-card reveal" style="--delay:.2s">
+          <div class="card-hd">
+            <span class="card-hd-title"><i class="fa-solid fa-road"></i> Semester Completion</span>
+          </div>
+          <div class="multi-progress" id="multiProgress">
+            <!-- Subject bars injected by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ===================== SECTION 4: TASKS ===================== -->
+    <section id="tasks" class="page-section">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-eyebrow"><i class="fa-solid fa-list-check"></i> Productivity</div>
+          <h2 class="section-title">Tasks & <span class="accent-text">Deadlines</span></h2>
+        </div>
+        <button class="btn-primary-sm" id="addTaskBtn"><i class="fa-solid fa-plus"></i> Add Task</button>
+      </div>
+
+      <!-- Add task form (hidden by default) -->
+      <div class="add-task-form reveal" id="addTaskForm" style="display:none">
+        <input type="text" placeholder="Task title..." id="newTaskTitle" class="task-input"/>
+        <select class="task-input" id="newTaskSubject">
+          <option value="">Subject</option>
+          <option>Mathematics</option>
+          <option>DBMS</option>
+          <option>Operating Systems</option>
+          <option>Data Structures</option>
+          <option>Computer Networks</option>
+          <option>English</option>
+        </select>
+        <input type="date" class="task-input" id="newTaskDate"/>
+        <select class="task-input" id="newTaskPriority">
+          <option value="high">High Priority</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button class="btn-primary-sm" id="saveTaskBtn">Save</button>
+        <button class="btn-ghost" id="cancelTaskBtn">Cancel</button>
+      </div>
+
+      <div class="tasks-columns">
+        <div class="task-col">
+          <div class="task-col-hd"><i class="fa-solid fa-fire"></i> Upcoming</div>
+          <div class="task-list" id="taskListUpcoming"></div>
+        </div>
+        <div class="task-col">
+          <div class="task-col-hd"><i class="fa-solid fa-spinner"></i> In Progress</div>
+          <div class="task-list" id="taskListProgress"></div>
+        </div>
+        <div class="task-col">
+          <div class="task-col-hd"><i class="fa-solid fa-circle-check"></i> Done</div>
+          <div class="task-list" id="taskListDone"></div>
+        </div>
+      </div>
+
+      <!-- Exam Countdowns -->
+      <div class="exams-section reveal">
+        <div class="card-hd" style="margin-bottom:1.2rem">
+          <span class="card-hd-title"><i class="fa-solid fa-graduation-cap"></i> Exam Countdowns</span>
+        </div>
+        <div class="exam-list" id="examList"></div>
+      </div>
+    </section>
+
+
+    <!-- ===================== SECTION 5: GOALS ===================== -->
+    <section id="goals" class="page-section">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-eyebrow"><i class="fa-solid fa-bullseye"></i> Motivation</div>
+          <h2 class="section-title">Goals & <span class="accent-text">Milestones</span></h2>
+        </div>
+      </div>
+
+      <div class="goals-grid" id="goalsGrid"></div>
+
+      <!-- Streak section -->
+      <div class="streak-banner reveal">
+        <div class="streak-left">
+          <i class="fa-solid fa-fire-flame-curved streak-icon"></i>
+          <div>
+            <div class="streak-val">12-Day Streak 🔥</div>
+            <div class="streak-sub">Keep it up! Study at least 1 hour today to maintain your streak.</div>
+          </div>
+        </div>
+        <div class="streak-dots" id="streakDots"></div>
+      </div>
+    </section>
+
+
+    <!-- ===================== SECTION 6: SCHEDULE ===================== -->
+    <section id="schedule" class="page-section">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-eyebrow"><i class="fa-solid fa-calendar-week"></i> Planning</div>
+          <h2 class="section-title">Weekly <span class="accent-text">Schedule</span></h2>
+        </div>
+      </div>
+
+      <div class="timetable-wrap reveal">
+        <div class="timetable" id="timetable"></div>
+      </div>
+    </section>
+
+
+    <!-- ===================== SECTION 7: NOTES ===================== -->
+    <section id="notes" class="page-section">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-eyebrow"><i class="fa-solid fa-sticky-note"></i> Resources</div>
+          <h2 class="section-title">Notes & <span class="accent-text">Links</span></h2>
+        </div>
+        <button class="btn-primary-sm" id="addNoteBtn"><i class="fa-solid fa-plus"></i> Add Note</button>
+      </div>
+
+      <div class="notes-grid" id="notesGrid"></div>
+
+      <!-- Quick links -->
+      <div class="quick-links-section reveal">
+        <div class="card-hd" style="margin-bottom:1.2rem">
+          <span class="card-hd-title"><i class="fa-solid fa-link"></i> Quick Links</span>
+        </div>
+        <div class="quick-links-list" id="quickLinks"></div>
+      </div>
+    </section>
+
+  </main><!-- /main -->
+
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="#overview">Overview</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#goals">Goals</a>
+      <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+    </div>
+    <div class="footer-quote">"The secret of getting ahead is getting started." — Mark Twain</div>
+    <div class="footer-copy">© 2025 Semtrack · Built for students, by students</div>
+  </footer>
+
+  <script>
+/* ================================================================
+   SEMTRACK — script.js
+   All interactivity, data, and dynamic rendering
+================================================================ */
+
+/* ============================================================
+   DATA
+============================================================ */
+
+const SUBJECTS = [
+  {
+    id: 'math',
+    name: 'Mathematics',
+    code: 'MTH-301',
+    icon: '📐',
+    color: '#60a5fa',
+    progress: 78,
+    assignDone: 11,
+    assignTotal: 14,
+    attendance: 92,
+    exam: 'Nov 18, 2025',
+    status: 'on-track',
+  },
+  {
+    id: 'dbms',
+    name: 'DBMS',
+    code: 'CS-302',
+    icon: '🗄️',
+    color: '#f07d20',
+    progress: 65,
+    assignDone: 6,
+    assignTotal: 10,
+    attendance: 84,
+    exam: 'Nov 22, 2025',
+    status: 'good',
+  },
+  {
+    id: 'os',
+    name: 'Operating Systems',
+    code: 'CS-303',
+    icon: '⚙️',
+    color: '#a78bfa',
+    progress: 55,
+    assignDone: 5,
+    assignTotal: 9,
+    attendance: 78,
+    exam: 'Nov 25, 2025',
+    status: 'at-risk',
+  },
+  {
+    id: 'ds',
+    name: 'Data Structures',
+    code: 'CS-304',
+    icon: '🌲',
+    color: '#34d399',
+    progress: 88,
+    assignDone: 8,
+    assignTotal: 9,
+    attendance: 95,
+    exam: 'Nov 20, 2025',
+    status: 'on-track',
+  },
+  {
+    id: 'cn',
+    name: 'Computer Networks',
+    code: 'CS-305',
+    icon: '🌐',
+    color: '#f87171',
+    progress: 60,
+    assignDone: 4,
+    assignTotal: 7,
+    attendance: 80,
+    exam: 'Nov 28, 2025',
+    status: 'at-risk',
+  },
+  {
+    id: 'eng',
+    name: 'English',
+    code: 'HUM-101',
+    icon: '📖',
+    color: '#d4a832',
+    progress: 90,
+    assignDone: 7,
+    assignTotal: 8,
+    attendance: 96,
+    exam: 'Nov 15, 2025',
+    status: 'on-track',
+  },
+];
+
+const WEEKLY_HOURS = [
+  { day: 'Mon', hrs: 3 },
+  { day: 'Tue', hrs: 5 },
+  { day: 'Wed', hrs: 2 },
+  { day: 'Thu', hrs: 6 },
+  { day: 'Fri', hrs: 4 },
+  { day: 'Sat', hrs: 7 },
+  { day: 'Sun', hrs: 3, today: true },
+];
+
+const TASKS = [
+  { id: 1, title: 'Normalization Assignment', subject: 'DBMS',              priority: 'high',   date: '2025-11-10', status: 'upcoming' },
+  { id: 2, title: 'BST Implementation Lab',  subject: 'Data Structures',    priority: 'high',   date: '2025-11-12', status: 'upcoming' },
+  { id: 3, title: 'TCP/IP Research Paper',   subject: 'Computer Networks',  priority: 'medium', date: '2025-11-14', status: 'progress' },
+  { id: 4, title: 'Calculus Problem Set 5',  subject: 'Mathematics',        priority: 'high',   date: '2025-11-09', status: 'progress' },
+  { id: 5, title: 'Essay: Digital Ethics',   subject: 'English',            priority: 'low',    date: '2025-11-20', status: 'upcoming' },
+  { id: 6, title: 'Process Scheduling Lab',  subject: 'Operating Systems',  priority: 'medium', date: '2025-11-08', status: 'done' },
+  { id: 7, title: 'SQL Queries Worksheet',   subject: 'DBMS',               priority: 'low',    date: '2025-11-05', status: 'done' },
+  { id: 8, title: 'Graph Algorithms Quiz',   subject: 'Data Structures',    priority: 'medium', date: '2025-11-07', status: 'done' },
+];
+
+const EXAMS = [
+  { subject: 'English',            date: 'Nov 15, 2025', daysLeft: 7  },
+  { subject: 'Mathematics',        date: 'Nov 18, 2025', daysLeft: 10 },
+  { subject: 'Data Structures',    date: 'Nov 20, 2025', daysLeft: 12 },
+  { subject: 'DBMS',               date: 'Nov 22, 2025', daysLeft: 14 },
+  { subject: 'Operating Systems',  date: 'Nov 25, 2025', daysLeft: 17 },
+  { subject: 'Computer Networks',  date: 'Nov 28, 2025', daysLeft: 20 },
+];
+
+const GOALS = [
+  { name: 'GPA Target', sub: 'Current: 7.9 / Target: 8.5', pct: 93, color: '#f07d20', icon: '⭐' },
+  { name: 'Attendance', sub: '86% / 85% minimum',          pct: 86, color: '#34d399', icon: '📅' },
+  { name: 'Assignments',sub: '34 of 41 completed',         pct: 83, color: '#60a5fa', icon: '✅' },
+  { name: 'Study Hours', sub: '142h / 200h goal',          pct: 71, color: '#a78bfa', icon: '⏱' },
+  { name: 'Semester Done',sub:'Week 14 of 18',             pct: 78, color: '#d4a832', icon: '🎓' },
+  { name: 'Projects',    sub: '3 of 4 submitted',          pct: 75, color: '#f87171', icon: '📁' },
+];
+
+const TIMETABLE_DATA = [
+  // [hour, Mon, Tue, Wed, Thu, Fri]
+  { time: '8:00', slots: [
+    { type: 'lecture', text: 'Mathematics' },
+    null,
+    { type: 'lecture', text: 'Mathematics' },
+    null,
+    { type: 'lecture', text: 'Mathematics' },
+  ]},
+  { time: '9:00', slots: [
+    null,
+    { type: 'lecture', text: 'DBMS' },
+    null,
+    { type: 'lecture', text: 'DBMS' },
+    null,
+  ]},
+  { time: '10:00', slots: [
+    { type: 'lab', text: 'DS Lab' },
+    { type: 'lab', text: 'DS Lab' },
+    null,
+    null,
+    { type: 'lecture', text: 'Data Struct.' },
+  ]},
+  { time: '11:00', slots: [
+    { type: 'lecture', text: 'OS' },
+    null,
+    { type: 'lecture', text: 'OS' },
+    { type: 'lecture', text: 'OS' },
+    null,
+  ]},
+  { time: '2:00', slots: [
+    null,
+    { type: 'lecture', text: 'Networks' },
+    { type: 'lab', text: 'Networks Lab' },
+    { type: 'lecture', text: 'Networks' },
+    null,
+  ]},
+  { time: '3:00', slots: [
+    { type: 'study', text: 'Self Study' },
+    { type: 'revision', text: 'Revision' },
+    { type: 'study', text: 'Self Study' },
+    { type: 'revision', text: 'Revision' },
+    { type: 'study', text: 'Self Study' },
+  ]},
+  { time: '4:00', slots: [
+    null,
+    { type: 'lecture', text: 'English' },
+    null,
+    { type: 'lecture', text: 'English' },
+    null,
+  ]},
+];
+
+const NOTES = [
+  { tag: 'DBMS', title: 'ER Diagrams – Week 10', preview: 'Entity-Relationship concepts, foreign keys, normalization up to 3NF...', date: 'Nov 2' },
+  { tag: 'OS',   title: 'Deadlock Conditions',   preview: 'Mutual exclusion, hold and wait, no preemption, circular wait...',     date: 'Nov 4' },
+  { tag: 'Math', title: 'Integration by Parts',  preview: 'Formula: ∫u dv = uv − ∫v du. Practice problems set attached...',       date: 'Oct 30' },
+  { tag: 'DS',   title: 'Graph Traversal Notes',  preview: 'BFS uses queue; DFS uses stack/recursion. Complexity analysis...',     date: 'Nov 1' },
+  { tag: 'CN',   title: 'OSI Model Layers',       preview: 'Physical, Data Link, Network, Transport, Session, Presentation, App...', date: 'Oct 28' },
+  { tag: 'Eng',  title: 'Essay Structure',        preview: 'Introduction, body paragraphs x3, conclusion. Use topic sentences...', date: 'Nov 3' },
+];
+
+const QUICK_LINKS = [
+  { label: 'University Portal',    icon: 'fa-solid fa-university' },
+  { label: 'LMS / E-Learning',     icon: 'fa-solid fa-laptop' },
+  { label: 'Library Resources',    icon: 'fa-solid fa-book' },
+  { label: 'Assignment Rubrics',   icon: 'fa-solid fa-file-lines' },
+  { label: 'Previous Year Papers', icon: 'fa-solid fa-scroll' },
+  { label: 'Discord Study Group',  icon: 'fa-brands fa-discord' },
+  { label: 'GitHub Repository',    icon: 'fa-brands fa-github' },
+  { label: 'YouTube Lectures',     icon: 'fa-brands fa-youtube' },
+];
+
+const TREND_DATA = [62, 70, 68, 75, 82, 83]; // weekly assignment completion %
+
+let nextTaskId = 100;
+let taskData = [...TASKS];
+
+/* ============================================================
+   SIDEBAR NAVIGATION
+============================================================ */
+function initSidebar() {
+  const hamburger = document.getElementById('hamburger');
+  const sidebar   = document.getElementById('sidebar');
+
+  hamburger.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+  // Close sidebar when clicking a nav link on mobile
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      if (window.innerWidth <= 900) sidebar.classList.remove('open');
+    });
+  });
+
+  // Active nav highlighting on scroll
+  const sections = document.querySelectorAll('.page-section');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navItems.forEach(item => {
+      item.classList.toggle('active', item.dataset.section === current);
+    });
+  }, { passive: true });
+}
+
+/* ============================================================
+   DARK / LIGHT THEME TOGGLE
+============================================================ */
+function initTheme() {
+  const toggles = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')];
+
+  toggles.forEach(btn => {
+    btn && btn.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const isLight = document.body.classList.contains('light');
+      toggles.forEach(b => { if (b) b.querySelector('i').className = isLight ? 'fa-solid fa-sun' : 'fa-solid fa-moon'; });
+    });
+  });
+}
+
+/* ============================================================
+   SCROLL REVEAL
+============================================================ */
+function initReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.07 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+/* ============================================================
+   SEMESTER PROGRESS RING
+============================================================ */
+function initSemesterRing() {
+  const pct    = 78; // 14/18 weeks
+  const ring   = document.getElementById('semesterRing');
+  const label  = document.getElementById('ringPct');
+  const circum = 2 * Math.PI * 80; // r=80
+
+  setTimeout(() => {
+    const offset = circum - (pct / 100) * circum;
+    ring.style.strokeDashoffset = offset;
+
+    // Count-up animation
+    let count = 0;
+    const interval = setInterval(() => {
+      count++;
+      label.textContent = count + '%';
+      if (count >= pct) clearInterval(interval);
+    }, 14);
+  }, 400);
+}
+
+/* ============================================================
+   SUBJECT CARDS
+============================================================ */
+function renderSubjects(filter = 'all') {
+  const grid = document.getElementById('subjectsGrid');
+  grid.innerHTML = '';
+
+  const filtered = filter === 'all' ? SUBJECTS : SUBJECTS.filter(s => s.status === filter);
+
+  filtered.forEach((sub, i) => {
+    const card = document.createElement('div');
+    card.className = 'subject-card reveal';
+    card.style.setProperty('--card-color', sub.color);
+    card.style.animationDelay = (i * 0.06) + 's';
+    card.dataset.status = sub.status;
+
+    const statusLabel = { 'on-track': 'On Track', 'at-risk': 'At Risk', 'good': 'Good' }[sub.status];
+
+    card.innerHTML = `
+      <div class="card-top-bar"></div>
+      <div class="subject-card-body">
+        <div class="subject-card-header">
+          <div>
+            <div class="subject-icon-wrap">${sub.icon}</div>
+            <div class="subject-name">${sub.name}</div>
+            <div class="subject-code">${sub.code}</div>
+          </div>
+          <div class="status-badge ${sub.status}">${statusLabel}</div>
+        </div>
+        <div class="progress-label">
+          <span>Completion</span>
+          <strong style="color:${sub.color}">${sub.progress}%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" data-target="${sub.progress}"></div>
+        </div>
+        <div class="subject-meta">
+          <div class="meta-item">
+            <div class="meta-item-label">Assignments</div>
+            <div class="meta-item-val">${sub.assignDone}/${sub.assignTotal}</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-item-label">Attendance</div>
+            <div class="meta-item-val">${sub.attendance}%</div>
+          </div>
+        </div>
+        <div class="upcoming-exam-tag">
+          <i class="fa-solid fa-calendar-xmark"></i>
+          Exam: ${sub.exam}
+        </div>
+      </div>
+    `;
+
+    grid.appendChild(card);
+
+    // Animate progress bar after a brief delay
+    setTimeout(() => {
+      card.classList.add('visible');
+      card.querySelector('.progress-bar').style.width = sub.progress + '%';
+    }, 150 + i * 60);
+  });
+
+  // Re-observe new reveals
+  initReveal();
+}
+
+function initSubjectFilter() {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSubjects(btn.dataset.filter);
+    });
+  });
+}
+
+/* ============================================================
+   ANALYTICS
+============================================================ */
+
+// Bar chart
+function renderBarChart() {
+  const container = document.getElementById('barChart');
+  container.innerHTML = '';
+
+  const maxH = Math.max(...WEEKLY_HOURS.map(d => d.hrs));
+
+  WEEKLY_HOURS.forEach(d => {
+    const heightPct = (d.hrs / maxH) * 110;
+    const col = document.createElement('div');
+    col.className = 'bar-col';
+    col.innerHTML = `
+      <div class="bar-fill${d.today ? ' today' : ''}" data-val="${d.hrs}" style="height:0px"></div>
+      <div class="bar-label">${d.day}</div>
+    `;
+    container.appendChild(col);
+
+    setTimeout(() => {
+      col.querySelector('.bar-fill').style.height = heightPct + 'px';
+    }, 300);
+  });
+}
+
+// Attendance donut
+function renderAttendanceDonut() {
+  const pct    = 86;
+  const donut  = document.getElementById('attendDonut');
+  const label  = document.getElementById('attendPct');
+  const circum = 2 * Math.PI * 50; // r=50
+
+  setTimeout(() => {
+    const offset = circum - (pct / 100) * circum;
+    donut.style.strokeDashoffset = offset;
+
+    let count = 0;
+    const interval = setInterval(() => {
+      count++;
+      label.textContent = count + '%';
+      if (count >= pct) clearInterval(interval);
+    }, 16);
+  }, 500);
+}
+
+// SVG trend line
+function renderTrendChart() {
+  const container = document.getElementById('trendChart');
+  const W = container.offsetWidth || 600;
+  const H = 130;
+  const pad = 20;
+  const maxVal = 100;
+  const n = TREND_DATA.length;
+
+  const points = TREND_DATA.map((v, i) => {
+    const x = pad + (i / (n - 1)) * (W - pad * 2);
+    const y = H - pad - ((v / maxVal) * (H - pad * 2));
+    return { x, y, v };
+  });
+
+  const pathD = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const areaD = pathD + ` L${points[n-1].x},${H} L${points[0].x},${H} Z`;
+
+  const weeks = ['W9','W10','W11','W12','W13','W14'];
+
+  const svg = `
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f07d20" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#f07d20" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <!-- Area -->
+      <path d="${areaD}" fill="url(#lineGrad)"/>
+      <!-- Line -->
+      <path d="${pathD}" fill="none" stroke="#f07d20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Dots + labels -->
+      ${points.map((p, i) => `
+        <circle cx="${p.x}" cy="${p.y}" r="4" fill="#f07d20" stroke="#111720" stroke-width="2"/>
+        <text x="${p.x}" y="${H - 4}" text-anchor="middle" font-size="9" fill="#4a6080" font-family="JetBrains Mono,monospace">${weeks[i]}</text>
+        <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="10" fill="#f5a054" font-family="JetBrains Mono,monospace">${p.v}%</text>
+      `).join('')}
+    </svg>
+  `;
+
+  container.innerHTML = svg;
+}
+
+// Multi-progress (per-subject completion)
+function renderMultiProgress() {
+  const container = document.getElementById('multiProgress');
+  container.innerHTML = '';
+
+  SUBJECTS.forEach((sub, i) => {
+    const row = document.createElement('div');
+    row.className = 'mp-row';
+    row.innerHTML = `
+      <div class="mp-label">${sub.name}</div>
+      <div class="mp-track"><div class="mp-bar" style="background:${sub.color}" data-target="${sub.progress}"></div></div>
+      <div class="mp-pct">${sub.progress}%</div>
+    `;
+    container.appendChild(row);
+
+    setTimeout(() => {
+      row.querySelector('.mp-bar').style.width = sub.progress + '%';
+    }, 400 + i * 80);
+  });
+}
+
+/* ============================================================
+   TASKS
+============================================================ */
+function renderTasks() {
+  const cols = { upcoming: 'taskListUpcoming', progress: 'taskListProgress', done: 'taskListDone' };
+  Object.entries(cols).forEach(([status, id]) => {
+    const container = document.getElementById(id);
+    container.innerHTML = '';
+    taskData.filter(t => t.status === status).forEach(task => {
+      container.appendChild(buildTaskItem(task));
+    });
+  });
+}
+
+function buildTaskItem(task) {
+  const el = document.createElement('div');
+  el.className = 'task-item' + (task.status === 'done' ? ' task-done' : '');
+  el.dataset.id = task.id;
+
+  el.innerHTML = `
+    <div class="task-top">
+      <div class="task-title">${task.title}</div>
+      <div class="priority-dot ${task.priority}"></div>
+    </div>
+    <div class="task-meta">
+      <span class="task-tag">${task.subject}</span>
+      <span class="task-date"><i class="fa-regular fa-calendar"></i> ${task.date}</span>
+      <button class="task-check${task.status === 'done' ? ' checked' : ''}" title="Mark done">
+        <i class="fa-solid fa-check"></i>
+      </button>
+    </div>
+  `;
+
+  el.querySelector('.task-check').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const idx = taskData.findIndex(t => t.id === task.id);
+    if (idx !== -1) {
+      taskData[idx].status = taskData[idx].status === 'done' ? 'upcoming' : 'done';
+      renderTasks();
+    }
+  });
+
+  return el;
+}
+
+function initTaskForm() {
+  const addBtn    = document.getElementById('addTaskBtn');
+  const form      = document.getElementById('addTaskForm');
+  const saveBtn   = document.getElementById('saveTaskBtn');
+  const cancelBtn = document.getElementById('cancelTaskBtn');
+
+  addBtn.addEventListener('click', () => {
+    form.style.display = form.style.display === 'none' ? 'flex' : 'none';
+  });
+
+  cancelBtn.addEventListener('click', () => { form.style.display = 'none'; });
+
+  saveBtn.addEventListener('click', () => {
+    const title    = document.getElementById('newTaskTitle').value.trim();
+    const subject  = document.getElementById('newTaskSubject').value;
+    const date     = document.getElementById('newTaskDate').value;
+    const priority = document.getElementById('newTaskPriority').value;
+
+    if (!title) return;
+
+    taskData.push({
+      id: nextTaskId++,
+      title,
+      subject: subject || 'General',
+      priority,
+      date: date || '2025-12-01',
+      status: 'upcoming',
+    });
+
+    renderTasks();
+    document.getElementById('newTaskTitle').value = '';
+    form.style.display = 'none';
+  });
+}
+
+/* ============================================================
+   EXAM COUNTDOWNS
+============================================================ */
+function renderExams() {
+  const container = document.getElementById('examList');
+  container.innerHTML = '';
+
+  EXAMS.forEach(exam => {
+    const item = document.createElement('div');
+    item.className = 'exam-item reveal';
+    const safe = exam.daysLeft > 10;
+    item.innerHTML = `
+      <i class="fa-solid fa-graduation-cap" style="color:var(--accent);width:20px;text-align:center"></i>
+      <div class="exam-sub">${exam.subject}</div>
+      <div class="exam-date"><i class="fa-regular fa-calendar"></i> ${exam.date}</div>
+      <div class="exam-countdown ${safe ? 'safe' : ''}">${exam.daysLeft}d left</div>
+    `;
+    container.appendChild(item);
+  });
+  initReveal();
+}
+
+/* ============================================================
+   GOALS
+============================================================ */
+function renderGoals() {
+  const grid = document.getElementById('goalsGrid');
+  grid.innerHTML = '';
+
+  GOALS.forEach((goal, i) => {
+    const r      = 40;
+    const circum = 2 * Math.PI * r;
+    const offset = circum - (goal.pct / 100) * circum;
+
+    const card = document.createElement('div');
+    card.className = 'goal-card reveal';
+    card.style.setProperty('--delay', (i * 0.07) + 's');
+
+    card.innerHTML = `
+      <div class="goal-ring-wrap">
+        <svg class="goal-svg" viewBox="0 0 100 100">
+          <circle class="goal-track" cx="50" cy="50" r="${r}"/>
+          <circle class="goal-fill" cx="50" cy="50" r="${r}"
+            stroke="${goal.color}"
+            stroke-dasharray="${circum.toFixed(1)}"
+            stroke-dashoffset="${circum.toFixed(1)}"
+            data-target="${offset.toFixed(1)}"
+            style="filter:drop-shadow(0 0 5px ${goal.color}44)"
+          />
+        </svg>
+        <div class="goal-center">
+          <span class="goal-icon">${goal.icon}</span>
+          <span class="goal-pct" data-target="${goal.pct}">0%</span>
+        </div>
+      </div>
+      <div class="goal-name">${goal.name}</div>
+      <div class="goal-sub">${goal.sub}</div>
+    `;
+
+    grid.appendChild(card);
+
+    // Animate after mount
+    setTimeout(() => {
+      card.classList.add('visible');
+      const fill   = card.querySelector('.goal-fill');
+      const label  = card.querySelector('.goal-pct');
+      const target = parseInt(label.dataset.target);
+
+      fill.style.transition = 'stroke-dashoffset 1.3s cubic-bezier(0.4,0,0.2,1)';
+      fill.style.strokeDashoffset = fill.dataset.target;
+
+      let count = 0;
+      const iv = setInterval(() => {
+        count++;
+        label.textContent = count + '%';
+        if (count >= target) clearInterval(iv);
+      }, 13);
+    }, 300 + i * 70);
+  });
+}
+
+function renderStreakDots() {
+  const container = document.getElementById('streakDots');
+  const days = ['M','T','W','T','F','S','S','M','T','W','T','F','S','S'];
+  days.forEach((d, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'streak-dot' + (i < 12 ? ' done' : '');
+    dot.textContent = d;
+    container.appendChild(dot);
+  });
+}
+
+/* ============================================================
+   TIMETABLE
+============================================================ */
+function renderTimetable() {
+  const table = document.getElementById('timetable');
+  table.innerHTML = '';
+
+  const days = ['Time','Mon','Tue','Wed','Thu','Fri'];
+  days.forEach(d => {
+    const hd = document.createElement('div');
+    hd.className = 'tt-header';
+    hd.textContent = d;
+    table.appendChild(hd);
+  });
+
+  TIMETABLE_DATA.forEach(row => {
+    const timeCell = document.createElement('div');
+    timeCell.className = 'tt-time';
+    timeCell.textContent = row.time;
+    table.appendChild(timeCell);
+
+    row.slots.forEach(slot => {
+      const cell = document.createElement('div');
+      cell.className = 'tt-cell';
+      if (slot) {
+        cell.innerHTML = `<div class="tt-event ${slot.type}">${slot.text}</div>`;
+      }
+      table.appendChild(cell);
+    });
+  });
+}
+
+/* ============================================================
+   NOTES
+============================================================ */
+function renderNotes() {
+  const grid = document.getElementById('notesGrid');
+  grid.innerHTML = '';
+
+  NOTES.forEach((note, i) => {
+    const card = document.createElement('div');
+    card.className = 'note-card reveal';
+    card.innerHTML = `
+      <div class="note-card-tag">${note.tag}</div>
+      <div class="note-card-title">${note.title}</div>
+      <div class="note-card-preview">${note.preview}</div>
+      <div class="note-card-date">${note.date}</div>
+    `;
+    grid.appendChild(card);
+  });
+  initReveal();
+}
+
+function renderQuickLinks() {
+  const container = document.getElementById('quickLinks');
+  QUICK_LINKS.forEach(link => {
+    const el = document.createElement('div');
+    el.className = 'ql-item';
+    el.innerHTML = `<i class="${link.icon}"></i>${link.label}`;
+    container.appendChild(el);
+  });
+}
+
+/* ============================================================
+   ADD NOTE BUTTON (simple prompt-based)
+============================================================ */
+function initAddNote() {
+  document.getElementById('addNoteBtn').addEventListener('click', () => {
+    const title = prompt('Note title:');
+    if (!title) return;
+    const preview = prompt('Note content:') || 'Empty note';
+    const tag = prompt('Subject tag:') || 'General';
+    NOTES.unshift({ tag, title, preview, date: 'Today' });
+    renderNotes();
+    initReveal();
+  });
+}
+
+/* ============================================================
+   BOOT
+============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  initSidebar();
+  initTheme();
+
+  // Render all sections
+  renderSubjects('all');
+  initSubjectFilter();
+
+  renderBarChart();
+  renderAttendanceDonut();
+  renderTrendChart();
+  renderMultiProgress();
+
+  renderTasks();
+  initTaskForm();
+  renderExams();
+
+  renderGoals();
+  renderStreakDots();
+  renderTimetable();
+
+  renderNotes();
+  renderQuickLinks();
+  initAddNote();
+
+  // Ring runs slightly later to ensure DOM painted
+  setTimeout(initSemesterRing, 200);
+
+  // Init scroll reveal
+  setTimeout(initReveal, 100);
+});
+
+// Re-render trend on resize
+window.addEventListener('resize', () => {
+  clearTimeout(window._resizeTimer);
+  window._resizeTimer = setTimeout(renderTrendChart, 250);
+});
+
+</script>
+</body>
+</html>
